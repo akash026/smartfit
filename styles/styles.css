@@ -47,7 +47,7 @@ body {
 /* Header section with parallax effect */
 .header-section {
   height: 100vh;
-  background-image: url('../assets/images/wall.jpg'); /* Ensure correct path */
+  background-image: url('../assets/images/pexels-christian-heitz-285904-842711.jpg'); /* Ensure correct path */
   background-size: cover;
   background-position: center;
   display: flex;
