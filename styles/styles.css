@@ -8,10 +8,46 @@ body {
   transition: background 0.3s ease-in-out;
 }
 
+/* Floating Transparent Navigation Bar */
+.navbar {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 100;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+
+.navbar ul li {
+  display: inline;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s ease-in-out;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+  color: #f57c00; /* Highlight color */
+}
+
 /* Header section with parallax effect */
 .header-section {
   height: 100vh;
-  background-image: url('../assets/images/images.png'); /* Ensure correct path */
+  background-image: url('../assets/images/wall.jpg'); /* Ensure correct path */
   background-size: cover;
   background-position: center;
   display: flex;
@@ -79,5 +115,14 @@ h2 {
 @media (max-width: 768px) {
   .header-section {
       background-attachment: scroll;
+  }
+
+  .navbar ul {
+      flex-direction: row;
+      gap: 20px;
+  }
+
+  .navbar ul li a {
+      font-size: 1rem;
   }
 }

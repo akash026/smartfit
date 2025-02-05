@@ -5,8 +5,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartFit Workout Planner</title>
     <link rel="stylesheet" href="styles/styles.css">
+    <style>
+        /* General body styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212; /* Black theme */
+            color: white;
+            transition: background 0.3s ease-in-out;
+        }
+
+        /* Floating Transparent Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 100;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .navbar ul li {
+            display: inline;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar ul li a:hover,
+        .navbar ul li a.active {
+            color: #f57c00; /* Highlight color */
+        }
+
+        /* Header section with parallax effect */
+        .header-section {
+            height: 100vh;
+            background-image: url('../assets/images/wall.jpg'); /* Ensure correct path */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            color: white;
+            font-size: 3em;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            transition: opacity 0.3s ease-out;
+            will-change: transform;
+        }
+
+        /* Scroll sections */
+        .scroll-section {
+            padding: 80px 20px;
+            background-color: #1c1c1c;
+            text-align: center;
+        }
+
+        .section-1 h2 {
+            font-size: 2.5rem;
+        }
+
+        .section-2, .section-3 {
+            padding: 80px 20px;
+            background-color: #1c1c1c;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
+    <!-- Transparent Floating Navigation -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Work</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
     <!-- Header section with background image -->
     <header class="header-section">
         <h1>SmartFit Personalized Workout Planner</h1>
