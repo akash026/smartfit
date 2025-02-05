@@ -11,7 +11,7 @@ body {
 /* Header section with parallax effect */
 .header-section {
   height: 100vh;
-  background-image: url('../assets/images/wall.jpg'); /* Ensure correct path */
+  background-image: url('../assets/images/images.png'); /* Ensure correct path */
   background-size: cover;
   background-position: center;
   display: flex;
