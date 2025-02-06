@@ -27,11 +27,15 @@ function getEcoWorkout() {
       'Recommended Outdoor Workout: Jogging, Bodyweight Exercises, or Yoga in the Park';
 }
 
-// Google Maps API - Gym Finder
-function initMap() {
-  const location = { lat: -34.397, lng: 150.644 };
-  const map = new google.maps.Map(document.getElementById('map'), {
-      zoom: 10,
-      center: location,
-  });
-}
+// OpenStreetMap + Leaflet.js for Gym Finder
+document.addEventListener("DOMContentLoaded", function() {
+  var map = L.map('map').setView([51.505, -0.09], 13); // Default location
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Add a marker for demonstration
+  var marker = L.marker([51.505, -0.09]).addTo(map);
+  marker.bindPopup("You are here!<br>Find the best gyms around.").openPopup();
+});
