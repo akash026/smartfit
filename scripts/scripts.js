@@ -1,23 +1,4 @@
-// Handle fade-out effect of header on scroll
-window.addEventListener('scroll', function() {
-  const body = document.querySelector('body');
-  const header = document.querySelector('.header-section');
-  const scrollPosition = window.scrollY;
-
-  // Apply fade effect
-  if (scrollPosition > 50) {
-      body.classList.add('scrolled');
-      header.style.opacity = Math.max(1 - scrollPosition / 400, 0); // Smooth fading
-  } else {
-      body.classList.remove('scrolled');
-      header.style.opacity = 1; // Reset opacity
-  }
-
-  // Apply parallax effect
-  header.style.transform = `translateY(${scrollPosition * 0.5}px)`; // Adjust speed if needed
-});
-
-// Function to get a workout recommendation
+// AI Workout Recommendation
 function getWorkout() {
   const mood = document.getElementById('mood').value;
   let workout;
@@ -26,21 +7,31 @@ function getWorkout() {
           workout = 'Yoga or Meditation to maintain your calm';
           break;
       case 'stressed':
-          workout = 'HIIT or Cardio to relieve stress and boost your energy';
+          workout = 'HIIT or Cardio to relieve stress';
           break;
       case 'energetic':
-          workout = 'Intense cardio or weight training to channel your energy';
+          workout = 'Strength training or intense running';
           break;
       case 'tired':
-          workout = 'Stretching or Pilates to gently relieve fatigue';
+          workout = 'Light stretching or a relaxing walk';
           break;
       default:
-          workout = 'Choose your mood to get a recommendation';
+          workout = 'Select your mood to get a workout';
   }
-  alert(`Recommended workout: ${workout}`);
+  document.getElementById('workout-result').innerText = workout;
 }
 
-// Function to get a low-equipment workout
-function getLowEquipmentWorkout() {
-  alert('Recommended Low-Equipment Workout: Push-ups, Squats, and Planks');
+// Eco-Friendly Workout Recommendation
+function getEcoWorkout() {
+  document.getElementById('eco-workout-result').innerText = 
+      'Recommended Outdoor Workout: Jogging, Bodyweight Exercises, or Yoga in the Park';
+}
+
+// Google Maps API - Gym Finder
+function initMap() {
+  const location = { lat: -34.397, lng: 150.644 };
+  const map = new google.maps.Map(document.getElementById('map'), {
+      zoom: 10,
+      center: location,
+  });
 }

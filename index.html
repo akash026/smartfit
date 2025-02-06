@@ -11,36 +11,55 @@
     <nav class="navbar">
         <ul>
             <li><a href="#">Home</a></li>
-            <li><a href="#">Work</a></li>
-            <li><a href="#">Shop</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#workout">Workout Plans</a></li>
+            <li><a href="#gym-finder">Find a Gym</a></li>
+            <li><a href="#virtual-coach">Virtual Coach</a></li>
+            <li><a href="#eco-friendly">Eco Workouts</a></li>
         </ul>
     </nav>
 
     <!-- Header section with background image -->
     <header class="header-section">
         <h1>SmartFit Personalized Workout Planner</h1>
+        <p>Get AI-driven workout recommendations based on your mood and environment.</p>
+        <button onclick="getWorkout()">Get Your AI Workout</button>
     </header>
 
-    <!-- Scrollable Sections -->
-    <div class="scroll-section section-1">
-        <div class="content">
-            <h2>Shape Your Body, Stay Fit!</h2>
-            <p>Personalized workout plans tailored just for you. Get started today!</p>
-            <button class="button">Get Started</button>
-        </div>
-    </div>
+    <!-- AI Workout Recommendation Section -->
+    <section id="workout" class="scroll-section">
+        <h2>AI-Powered Personalized Workouts</h2>
+        <label for="mood">How do you feel today?</label>
+        <select id="mood">
+            <option value="relaxed">Relaxed</option>
+            <option value="stressed">Stressed</option>
+            <option value="energetic">Energetic</option>
+            <option value="tired">Tired</option>
+        </select>
+        <button onclick="getWorkout()">Get Workout Plan</button>
+        <p id="workout-result"></p>
+    </section>
 
-    <div class="scroll-section section-2">
-        <h2>Why SmartFit?</h2>
-        <p>SmartFit offers stress-based, low-equipment workouts and much more!</p>
-    </div>
+    <!-- Virtual Coaching Section -->
+    <section id="virtual-coach" class="scroll-section">
+        <h2>Virtual Coaching</h2>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/dummy-video" frameborder="0" allowfullscreen></iframe>
+    </section>
 
-    <div class="scroll-section section-3">
-        <h2>Join Our Community</h2>
-        <p>Connect with fitness enthusiasts and achieve your goals together.</p>
-    </div>
+    <!-- Gym Finder Section -->
+    <section id="gym-finder" class="scroll-section">
+        <h2>Find a Gym Near You</h2>
+        <div id="map"></div>
+    </section>
+
+    <!-- Eco-Friendly Workouts Section -->
+    <section id="eco-friendly" class="scroll-section">
+        <h2>Eco-Friendly Outdoor Workouts</h2>
+        <p>Try these sustainable workouts with minimal equipment.</p>
+        <button onclick="getEcoWorkout()">Get Outdoor Workout</button>
+        <p id="eco-workout-result"></p>
+    </section>
 
     <script src="scripts/scripts.js"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
 </body>
 </html>

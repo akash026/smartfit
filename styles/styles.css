@@ -3,54 +3,54 @@ body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
-  background-color: #121212; /* Black theme */
+  background-color: #121212;
   color: white;
-  transition: background 0.3s ease-in-out;
 }
 
 /* Floating Transparent Navigation Bar */
 .navbar {
   position: fixed;
-  top: 10px;
+  top: 0;
   left: 0;
   width: 100%;
+  padding: 15px 0;
   text-align: center;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .navbar ul {
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
   display: flex;
   justify-content: center;
-  gap: 50px;
+  gap: 40px;
 }
 
-.navbar ul li {
+.navbar li {
   display: inline;
 }
 
-.navbar ul li a {
+.navbar a {
   text-decoration: none;
-  font-size: 1.2rem;
   color: white;
+  font-size: 1.2rem;
   font-weight: bold;
-  transition: color 0.3s ease-in-out;
+  transition: color 0.3s;
 }
 
-.navbar ul li a:hover,
-.navbar ul li a.active {
-  color: #f57c00; /* Highlight color */
+.navbar a:hover {
+  color: #f57c00;
 }
 
-/* Header section with parallax effect */
+/* Header section */
 .header-section {
   height: 100vh;
-  background-image: url('../assets/images/pexels-christian-heitz-285904-842711.jpg'); /* Ensure correct path */
+  background-image: url('../assets/images/pexels-christian-heitz-285904-842711.jpg');
   background-size: cover;
   background-position: center;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
@@ -58,8 +58,6 @@ body {
   color: white;
   font-size: 3em;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
-  transition: opacity 0.3s ease-out;
-  will-change: transform;
 }
 
 /* Scroll sections */
@@ -69,17 +67,15 @@ body {
   text-align: center;
 }
 
-.section-1 h2 {
-  font-size: 2.5rem;
-}
-
-.section-2, .section-3 {
-  padding: 50px 20px;
+/* Google Maps styling */
+#map {
+  width: 100%;
+  height: 400px;
 }
 
 /* Button styling */
 button {
-  background-color: #f57c00; /* Orange button */
+  background-color: #f57c00;
   color: white;
   padding: 10px 20px;
   font-size: 16px;
@@ -92,37 +88,4 @@ button {
 
 button:hover {
   background-color: #fb8c00;
-}
-
-h2 {
-  color: #f4f4f4;
-  text-align: center;
-}
-
-.scroll-section p {
-  max-width: 600px;
-  margin: 20px auto;
-  line-height: 1.5;
-  font-size: 1.2rem;
-}
-
-/* Smooth fade-out effect on scroll */
-.scrolled .header-section {
-  opacity: 0.5; /* Adjust fade-out intensity */
-}
-
-/* Fix for mobile where background-attachment: fixed doesn't work */
-@media (max-width: 768px) {
-  .header-section {
-      background-attachment: scroll;
-  }
-
-  .navbar ul {
-      flex-direction: row;
-      gap: 20px;
-  }
-
-  .navbar ul li a {
-      font-size: 1rem;
-  }
 }
