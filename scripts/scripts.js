@@ -28,14 +28,40 @@ function getEcoWorkout() {
 }
 
 // OpenStreetMap + Leaflet.js for Gym Finder
-document.addEventListener("DOMContentLoaded", function() {
-  var map = L.map('map').setView([51.505, -0.09], 13); // Default location
-
+function initMap() {
+  var map = L.map('map').setView([0, 0], 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);
 
-  // Add a marker for demonstration
-  var marker = L.marker([51.505, -0.09]).addTo(map);
-  marker.bindPopup("You are here!<br>Find the best gyms around.").openPopup();
-});
+  // Request user's current location
+  if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+          var userLocation = [position.coords.latitude, position.coords.longitude];
+          map.setView(userLocation, 15);
+
+          var userMarker = L.marker(userLocation).addTo(map);
+          userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
+
+          // Fetch real nearby gyms using Overpass API (OpenStreetMap)
+          var query = `[out:json];node["leisure"="fitness_centre"](around:5000,${position.coords.latitude},${position.coords.longitude});out;`;
+          fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(query))
+              .then(response => response.json())
+              .then(data => {
+                  data.elements.forEach(function(element) {
+                      var gymLocation = [element.lat, element.lon];
+                      var gymMarker = L.marker(gymLocation).addTo(map);
+                      gymMarker.bindPopup("Gym: " + (element.tags.name || "Unnamed Gym"));
+                  });
+              })
+              .catch(error => console.error("Error fetching gym data:", error));
+      }, function(error) {
+          console.error("Geolocation error: " + error.message);
+      });
+  } else {
+      console.error("Geolocation is not supported by this browser.");
+  }
+}
+
+// Run the map initialization after the DOM loads
+document.addEventListener("DOMContentLoaded", initMap);

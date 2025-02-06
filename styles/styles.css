@@ -67,7 +67,7 @@ body {
   text-align: center;
 }
 
-/* Google Maps alternative (OpenStreetMap) styling */
+/* OpenStreetMap (OSM) Map Styling */
 #map {
   width: 100%;
   height: 400px;
