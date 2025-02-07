@@ -6,6 +6,10 @@ body {
   background-color: #121212;
   color: white;
   overflow-x: hidden;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-image 1s ease-in-out;
 }
 
 /* Floating Transparent Navigation Bar */
@@ -48,9 +52,6 @@ body {
 .header-section {
   position: relative;
   height: 100vh;
-  background: url('../assets/images/sven-mieke-MsCgmHuirDo-unsplash.jpg') no-repeat center;
-  background-size: cover;
-  background-attachment: fixed;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -74,18 +75,14 @@ body {
   margin-bottom: 30px;
 }
 
-/* Fix for mobile where background-attachment: fixed doesn't work */
-@media (max-width: 768px) {
-  .header-section {
-      background-attachment: scroll;
-  }
-}
-
 /* Scroll sections */
 .scroll-section {
   padding: 80px 20px;
-  background-color: #1c1c1c;
   text-align: center;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .section-content {
