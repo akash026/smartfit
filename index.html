@@ -22,43 +22,53 @@
 
     <!-- Header section with background image -->
     <header class="header-section">
-        <h1>SmartFit Personalized Workout Planner</h1>
-        <p>Get AI-driven workout recommendations based on your mood and environment.</p>
-        <button onclick="getWorkout()">Get Your AI Workout</button>
+        <div class="header-content">
+            <h1>SmartFit Personalized Workout Planner</h1>
+            <p>Get AI-driven workout recommendations based on your mood and environment.</p>
+            <button onclick="getWorkout()">Get Your AI Workout</button>
+        </div>
     </header>
 
     <!-- AI Workout Recommendation Section -->
     <section id="workout" class="scroll-section">
-        <h2>AI-Powered Personalized Workouts</h2>
-        <label for="mood">How do you feel today?</label>
-        <select id="mood">
-            <option value="relaxed">Relaxed</option>
-            <option value="stressed">Stressed</option>
-            <option value="energetic">Energetic</option>
-            <option value="tired">Tired</option>
-        </select>
-        <button onclick="getWorkout()">Get Workout Plan</button>
-        <p id="workout-result"></p>
+        <div class="section-content">
+            <h2>AI-Powered Personalized Workouts</h2>
+            <label for="mood">How do you feel today?</label>
+            <select id="mood">
+                <option value="relaxed">Relaxed</option>
+                <option value="stressed">Stressed</option>
+                <option value="energetic">Energetic</option>
+                <option value="tired">Tired</option>
+            </select>
+            <button onclick="getWorkout()">Get Workout Plan</button>
+            <p id="workout-result"></p>
+        </div>
     </section>
 
     <!-- Virtual Coaching Section -->
     <section id="virtual-coach" class="scroll-section">
-        <h2>Virtual Coaching</h2>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/dummy-video" frameborder="0" allowfullscreen></iframe>
+        <div class="section-content">
+            <h2>Virtual Coaching</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/dummy-video" frameborder="0" allowfullscreen></iframe>
+        </div>
     </section>
 
     <!-- Gym Finder Section -->
     <section id="gym-finder" class="scroll-section">
-        <h2>Find a Gym Near You</h2>
-        <div id="map"></div>
+        <div class="section-content">
+            <h2>Find a Gym Near You</h2>
+            <div id="map"></div>
+        </div>
     </section>
 
     <!-- Eco-Friendly Workouts Section -->
     <section id="eco-friendly" class="scroll-section">
-        <h2>Eco-Friendly Outdoor Workouts</h2>
-        <p>Try these sustainable workouts with minimal equipment.</p>
-        <button onclick="getEcoWorkout()">Get Outdoor Workout</button>
-        <p id="eco-workout-result"></p>
+        <div class="section-content">
+            <h2>Eco-Friendly Outdoor Workouts</h2>
+            <p>Try these sustainable workouts with minimal equipment.</p>
+            <button onclick="getEcoWorkout()">Get Outdoor Workout</button>
+            <p id="eco-workout-result"></p>
+        </div>
     </section>
 
     <script src="scripts/main.js"></script>

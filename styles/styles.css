@@ -5,6 +5,7 @@ body {
   padding: 0;
   background-color: #121212;
   color: white;
+  overflow-x: hidden;
 }
 
 /* Floating Transparent Navigation Bar */
@@ -43,21 +44,41 @@ body {
   color: #f57c00;
 }
 
-/* Header section */
+/* Header section with Parallax Effect */
 .header-section {
+  position: relative;
   height: 100vh;
-  background-image: url('../assets/images/pexels-christian-heitz-285904-842711.jpg');
+  background: url('../assets/images/sven-mieke-MsCgmHuirDo-unsplash.jpg') no-repeat center;
   background-size: cover;
-  background-position: center;
+  background-attachment: fixed;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  position: relative;
   color: white;
-  font-size: 3em;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.header-content {
+  max-width: 800px;
+  padding: 20px;
+}
+
+.header-section h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.header-section p {
+  font-size: 1.5em;
+  margin-bottom: 30px;
+}
+
+/* Fix for mobile where background-attachment: fixed doesn't work */
+@media (max-width: 768px) {
+  .header-section {
+      background-attachment: scroll;
+  }
 }
 
 /* Scroll sections */
@@ -65,6 +86,11 @@ body {
   padding: 80px 20px;
   background-color: #1c1c1c;
   text-align: center;
+}
+
+.section-content {
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 /* OpenStreetMap (OSM) Map Styling */
@@ -86,6 +112,7 @@ button {
   cursor: pointer;
   display: block;
   margin: 20px auto;
+  transition: background-color 0.3s;
 }
 
 button:hover {
