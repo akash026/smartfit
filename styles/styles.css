@@ -9,7 +9,22 @@ body {
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  transition: background-image 1s ease-in-out;
+  transition: background-image 1s ease-in-out, background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light Mode */
+body.light-mode {
+  background-color: #f4f4f4;
+  color: #121212;
+}
+
+body.light-mode .navbar {
+  background: transparent;
+}
+
+body.light-mode .section-content {
+  background: rgba(255, 255, 255, 0.8);
+  color: #121212;
 }
 
 /* Floating Transparent Navigation Bar */
@@ -21,6 +36,8 @@ body {
   padding: 15px 0;
   text-align: center;
   z-index: 1000;
+  background: transparent; /* Fully transparent */
+  backdrop-filter: none; /* Remove blur effect */
 }
 
 .navbar ul {
@@ -41,10 +58,41 @@ body {
   color: white;
   font-size: 1.2rem;
   font-weight: bold;
-  transition: color 0.3s;
+  transition: color 0.3s, transform 0.3s;
+  position: relative;
 }
 
-.navbar a:hover {
+/* Hover Effect: Underline Animation */
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #f57c00;
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* Active Link Highlight */
+.navbar a.active {
+  color: #f57c00;
+}
+
+/* Light Mode Adjustments */
+body.light-mode .navbar a {
+  color: #121212;
+}
+
+body.light-mode .navbar a::after {
+  background-color: #f57c00;
+}
+
+body.light-mode .navbar a.active {
   color: #f57c00;
 }
 
@@ -83,11 +131,24 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.scroll-section.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .section-content {
   max-width: 800px;
   margin: 0 auto;
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+  backdrop-filter: blur(10px); /* Blur effect */
+  padding: 30px;
+  border-radius: 15px; /* Rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
 }
 
 /* OpenStreetMap (OSM) Map Styling */
@@ -109,11 +170,64 @@ button {
   cursor: pointer;
   display: block;
   margin: 20px auto;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, transform 0.3s;
 }
 
 button:hover {
   background-color: #fb8c00;
+  transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+/* Back to Top Button */
+#back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  background-color: #f57c00;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+}
+
+/* Dark Mode Toggle */
+#theme-toggle {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  padding: 10px 15px;
+  background-color: #f57c00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #f57c00;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 /* Responsive Styling */

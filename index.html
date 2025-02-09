@@ -71,6 +71,15 @@
         </div>
     </section>
 
+    <!-- Back to Top Button -->
+    <button id="back-to-top" title="Go to top">↑</button>
+
+    <!-- Dark Mode Toggle -->
+    <button id="theme-toggle">Toggle Theme</button>
+
+    <!-- Loading Animation -->
+    <div class="loader"></div>
+
     <script src="scripts/main.js"></script>
     <script>
         // Intersection Observer for Dynamic Background Change
@@ -84,16 +93,45 @@
                         const backgroundImage = entry.target.getAttribute('data-background');
                         body.style.backgroundImage = backgroundImage;
                         body.style.transition = 'background-image 1s ease-in-out';
+                        entry.target.classList.add('visible'); // Add visible class for section transitions
                     }
                 });
             },
             {
-                threshold: 0.5, // Trigger when 50% of the section is visible
+                threshold: 0.1, // Trigger when 10% of the section is visible
             }
         );
 
         sections.forEach((section) => {
             observer.observe(section);
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+        });
+
+        // Hide Loader
+        window.addEventListener('load', () => {
+            const loader = document.querySelector('.loader');
+            loader.style.display = 'none';
         });
 
         // OpenStreetMap Integration
