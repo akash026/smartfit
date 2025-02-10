@@ -151,13 +151,50 @@ body.light-mode .navbar a.active {
   border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
 }
 
-/* OpenStreetMap (OSM) Map Styling */
+/* Gym Finder Section */
+.gym-finder-container {
+  display: flex;
+  gap: 20px; /* Space between map and gym list */
+  align-items: flex-start; /* Align items to the top */
+}
+
 #map {
-  width: 100%;
+  flex: 2; /* Map takes 2/3 of the space */
   height: 400px;
-  margin: 20px 0;
   border-radius: 10px;
 }
+
+#gym-list {
+  flex: 1; /* Gym list takes 1/3 of the space */
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+  backdrop-filter: blur(10px); /* Blur effect */
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+  max-height: 400px; /* Match map height */
+  overflow-y: auto; /* Scrollable if list is long */
+}
+
+#gym-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#gym-results li {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Divider between gyms */
+  transition: background-color 0.3s ease;
+}
+
+#gym-results li:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* Highlight on hover */
+}
+
+#gym-results li:last-child {
+  border-bottom: none; /* Remove border for the last item */
+}
+
 
 /* Button styling */
 button {
@@ -248,4 +285,16 @@ button:hover {
   .scroll-section {
     padding: 40px 20px;
   }
+
+  .gym-finder-container {
+    flex-direction: column; /* Stack map and list on smaller screens */
+ }
+
+ #map {
+    width: 100%; /* Full width for map */
+ }
+
+ #gym-list {
+    width: 100%; /* Full width for gym list */
+ }
 }
