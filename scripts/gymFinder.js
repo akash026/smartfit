@@ -1,5 +1,3 @@
-const FOURSQUARE_API_KEY = "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=";
-
 // OpenStreetMap Integration with Gym List
 document.addEventListener("DOMContentLoaded", function () {
     var map = L.map('map').setView([0, 0], 13);
@@ -23,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     method: "GET",
                     headers: {
                         "Accept": "application/json",
-                        "Authorization": FOURSQUARE_API_KEY
+                        "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=" // Replace with your Foursquare API Key
                     }
                 })
                     .then(response => response.json())
