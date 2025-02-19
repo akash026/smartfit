@@ -18,7 +18,16 @@ body.light-mode {
   color: #121212;
 }
 
-/* Transparent Floating Navigation Bar */
+body.light-mode .navbar {
+  background: transparent;
+}
+
+body.light-mode .section-content {
+  background: rgba(255, 255, 255, 0.8);
+  color: #121212;
+}
+
+/* Floating Transparent Navigation Bar */
 .navbar {
   position: fixed;
   top: 0;
@@ -27,7 +36,8 @@ body.light-mode {
   padding: 15px 0;
   text-align: center;
   z-index: 1000;
-  background: transparent;
+  background: transparent; /* Fully transparent */
+  backdrop-filter: none; /* Remove blur effect */
 }
 
 .navbar ul {
@@ -66,6 +76,24 @@ body.light-mode {
 
 .navbar a:hover::after {
   width: 100%;
+}
+
+/* Active Link Highlight */
+.navbar a.active {
+  color: #f57c00;
+}
+
+/* Light Mode Adjustments */
+body.light-mode .navbar a {
+  color: #121212;
+}
+
+body.light-mode .navbar a::after {
+  background-color: #f57c00;
+}
+
+body.light-mode .navbar a.active {
+  color: #f57c00;
 }
 
 /* Header section with Parallax Effect */
@@ -116,38 +144,36 @@ body.light-mode {
 .section-content {
   max-width: 800px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+  backdrop-filter: blur(10px); /* Blur effect */
   padding: 30px;
-  border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px; /* Rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
 }
 
 /* Gym Finder Section */
 .gym-finder-container {
   display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  width: 100%;
+  gap: 20px; /* Space between map and gym list */
+  align-items: flex-start; /* Align items to the top */
+  width: 100%; /* Ensure full width */
 }
 
 #map {
-  flex: 2;
-  height: 600px; /* Increased height for better visibility */
-  width: 100%;
+  flex: 2; /* Map takes 2/3 of the space */
+  height: 500px; /* Increased height for better resolution */
   border-radius: 10px;
-  min-width: 300px; /* Ensuring map doesn't shrink below this width */
-  min-height: 500px; /* Ensuring map doesn't shrink below this height */
+  width: 100%; /* Ensure map takes full width of its container */
 }
 
 #gym-list {
-  flex: 1;
+  flex: 1; /* Gym list takes 1/3 of the space */
   padding: 20px;
   border-radius: 10px;
-  max-height: 600px; /* Adjusted height to match map */
-  overflow-y: auto;
-  background: transparent;
-  border: none;
+  max-height: 500px; /* Match map height */
+  overflow-y: auto; /* Scrollable if list is long */
+  background: transparent; /* Remove translucent background */
+  border: none; /* Remove border */
 }
 
 #gym-results {
@@ -158,12 +184,16 @@ body.light-mode {
 
 #gym-results li {
   padding: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Divider between gyms */
   transition: background-color 0.3s ease;
 }
 
 #gym-results li:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1); /* Highlight on hover */
+}
+
+#gym-results li:last-child {
+  border-bottom: none; /* Remove border for the last item */
 }
 
 /* Button styling */
@@ -182,7 +212,7 @@ button {
 
 button:hover {
   background-color: #fb8c00;
-  transform: scale(1.05);
+  transform: scale(1.05); /* Slightly enlarge on hover */
 }
 
 /* Back to Top Button */
@@ -240,7 +270,12 @@ button:hover {
 /* Responsive Styling */
 @media (max-width: 768px) {
   .navbar ul {
+    flex-direction: row;
     gap: 20px;
+  }
+
+  .navbar a {
+    font-size: 1rem;
   }
 
   .header-section h1 {
@@ -252,16 +287,15 @@ button:hover {
   }
 
   .gym-finder-container {
-    flex-direction: column;
+    flex-direction: column; /* Stack map and list on smaller screens */
   }
 
   #map {
-    width: 100%;
-    height: 400px;
+    width: 100%; /* Full width for map */
+    height: 300px; /* Adjust height for smaller screens */
   }
 
   #gym-list {
-    width: 100%;
-    max-height: 400px;
+    width: 100%; /* Full width for gym list */
   }
 }
