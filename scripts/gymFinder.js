@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Initialize the map and set default view (0, 0) before actual user location is fetched
     const map = L.map('map').setView([0, 0], 13);
 
@@ -12,10 +13,14 @@ document.addEventListener("DOMContentLoaded", function () {
 =======
     var map = L.map('map').setView([0, 0], 13);
 >>>>>>> parent of 6a59152 (now2)
+=======
+    var map = L.map('map').setView([0, 0], 13);
+>>>>>>> parent of 6a59152 (now2)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     // Use setTimeout to ensure the map container is fully loaded
@@ -51,6 +56,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (navigator.geolocation) {
 >>>>>>> parent of 6a59152 (now2)
+=======
+    const gymList = document.getElementById('gym-results');
+
+    if (navigator.geolocation) {
+>>>>>>> parent of 6a59152 (now2)
         navigator.geolocation.getCurrentPosition(
             function (position) {
                 var userLocation = [position.coords.latitude, position.coords.longitude];
@@ -61,6 +71,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // Fetch gyms from Foursquare API
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> parent of 6a59152 (now2)
+=======
 >>>>>>> parent of 6a59152 (now2)
 =======
 >>>>>>> parent of 6a59152 (now2)
@@ -68,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     method: "GET",
                     headers: {
                         "Accept": "application/json",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         // Replace with your actual Foursquare API Key
@@ -99,6 +113,8 @@ document.addEventListener("DOMContentLoaded", function () {
 =======
 =======
 >>>>>>> parent of 6a59152 (now2)
+=======
+>>>>>>> parent of 6a59152 (now2)
                         "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=" // Replace with your Foursquare API Key
                     }
                 })
@@ -112,6 +128,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             // Add gym to the list
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> parent of 6a59152 (now2)
+=======
 >>>>>>> parent of 6a59152 (now2)
 =======
 >>>>>>> parent of 6a59152 (now2)
@@ -122,6 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             `;
                             gymList.appendChild(gymItem);
                         });
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     } else {
@@ -150,6 +170,24 @@ document.addEventListener("DOMContentLoaded", function () {
         gymList.innerHTML = '<li>Geolocation is not supported by your browser.</li>';
     }
 });
+=======
+                    })
+                    .catch(error => console.error("Error fetching gym data:", error));
+            },
+            function (error) {
+                console.error("Geolocation error: " + error.message);
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+        );
+    } else {
+        console.error("Geolocation is not supported by this browser.");
+    }
+});
+>>>>>>> parent of 6a59152 (now2)
 =======
                     })
                     .catch(error => console.error("Error fetching gym data:", error));
