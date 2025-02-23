@@ -1,5 +1,6 @@
 // gymFinder.js
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 // Initialize OpenLayers map
 const map = new ol.Map({
@@ -22,6 +23,8 @@ function fetchNearbyGyms(location) {
         { name: 'Gym 2', latitude: location.lat - 0.01, longitude: location.lng - 0.01 }
     ];
 =======
+=======
+>>>>>>> parent of 4a69124 (now4)
 
 document.addEventListener("DOMContentLoaded", function () {
     // Initialize the map and set default view (0, 0) before actual user location is fetched
@@ -56,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         const markerLayer = new ol.layer.Vector({
             source: vectorSource
         });
@@ -77,6 +81,8 @@ if (navigator.geolocation) {
             map.getView().setCenter(ol.proj.fromLonLat([userLocation.lng, userLocation.lat]));
             map.getView().setZoom(15);
 =======
+=======
+>>>>>>> parent of 4a69124 (now4)
                 // Fetch gyms nearby using the Foursquare API
                 fetch(`https://api.foursquare.com/v3/places/search?query=gym&ll=${position.coords.latitude},${position.coords.longitude}&radius=2000&limit=10`, {
                     method: "GET",
@@ -100,6 +106,7 @@ if (navigator.geolocation) {
                 geometry: new ol.geom.Point(ol.proj.fromLonLat([userLocation.lng, userLocation.lat]))
             });
 
+<<<<<<< HEAD
 <<<<<<< HEAD
             const userMarkerSource = new ol.source.Vector({
                 features: [userMarker]
@@ -128,6 +135,8 @@ if (navigator.geolocation) {
     alert('Geolocation is not supported by your browser.');
 }
 =======
+=======
+>>>>>>> parent of 4a69124 (now4)
                             // Add gym to the list of results
                             const gymItem = document.createElement('li');
                             gymItem.innerHTML = `
@@ -162,4 +171,7 @@ if (navigator.geolocation) {
         gymList.innerHTML = '<li>Geolocation is not supported by your browser.</li>';
     }
 });
+<<<<<<< HEAD
+>>>>>>> parent of 4a69124 (now4)
+=======
 >>>>>>> parent of 4a69124 (now4)

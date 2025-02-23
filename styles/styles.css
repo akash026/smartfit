@@ -121,7 +121,11 @@ body.light-mode {
   padding: 30px;
   border-radius: 15px;
 <<<<<<< HEAD
+<<<<<<< HEAD
   border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+=======
+  border: 1px solid rgba(255, 255, 255, 0.1);
+>>>>>>> parent of 4a69124 (now4)
 =======
   border: 1px solid rgba(255, 255, 255, 0.1);
 >>>>>>> parent of 4a69124 (now4)
@@ -138,9 +142,17 @@ body.light-mode {
 #map {
   flex: 2;
 <<<<<<< HEAD
+<<<<<<< HEAD
   height: 500px;
   width: 100%;
   border-radius: 10px;
+=======
+  height: 600px; /* Increased height for better visibility */
+  width: 100%;
+  border-radius: 10px;
+  min-width: 300px; /* Ensuring map doesn't shrink below this width */
+  min-height: 500px; /* Ensuring map doesn't shrink below this height */
+>>>>>>> parent of 4a69124 (now4)
 =======
   height: 600px; /* Increased height for better visibility */
   width: 100%;
@@ -155,7 +167,11 @@ body.light-mode {
   padding: 20px;
   border-radius: 10px;
 <<<<<<< HEAD
+<<<<<<< HEAD
   max-height: 500px;
+=======
+  max-height: 600px; /* Adjusted height to match map */
+>>>>>>> parent of 4a69124 (now4)
 =======
   max-height: 600px; /* Adjusted height to match map */
 >>>>>>> parent of 4a69124 (now4)
