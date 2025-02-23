@@ -1,6 +1,7 @@
 // OpenStreetMap Integration with Gym List
 document.addEventListener("DOMContentLoaded", function () {
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Initialize the map and set default view (0, 0) before actual user location is fetched
     const map = L.map('map').setView([0, 0], 13);
 
@@ -8,10 +9,14 @@ document.addEventListener("DOMContentLoaded", function () {
 =======
     var map = L.map('map').setView([0, 0], 13);
 >>>>>>> parent of 6a59152 (now2)
+=======
+    var map = L.map('map').setView([0, 0], 13);
+>>>>>>> parent of 6a59152 (now2)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Use setTimeout to ensure the map container is fully loaded
     setTimeout(() => {
@@ -41,6 +46,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const gymList = document.getElementById('gym-results');
 
     if (navigator.geolocation) {
+=======
+    const gymList = document.getElementById('gym-results');
+
+    if (navigator.geolocation) {
+>>>>>>> parent of 6a59152 (now2)
         navigator.geolocation.getCurrentPosition(
             function (position) {
                 var userLocation = [position.coords.latitude, position.coords.longitude];
@@ -50,11 +60,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
 
                 // Fetch gyms from Foursquare API
+<<<<<<< HEAD
+>>>>>>> parent of 6a59152 (now2)
+=======
 >>>>>>> parent of 6a59152 (now2)
                 fetch(`https://api.foursquare.com/v3/places/search?query=gym&ll=${position.coords.latitude},${position.coords.longitude}&radius=2000&limit=10`, {
                     method: "GET",
                     headers: {
                         "Accept": "application/json",
+<<<<<<< HEAD
 <<<<<<< HEAD
                         // Replace with your actual Foursquare API Key
                         "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl="
@@ -83,6 +97,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             // Add gym to the list of results
 =======
+=======
+>>>>>>> parent of 6a59152 (now2)
                         "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=" // Replace with your Foursquare API Key
                     }
                 })
@@ -95,6 +111,9 @@ document.addEventListener("DOMContentLoaded", function () {
                             gymMarker.bindPopup(`Gym: ${place.name}<br>Address: ${place.location.formatted_address || "No Address"}`);
 
                             // Add gym to the list
+<<<<<<< HEAD
+>>>>>>> parent of 6a59152 (now2)
+=======
 >>>>>>> parent of 6a59152 (now2)
                             const gymItem = document.createElement('li');
                             gymItem.innerHTML = `
@@ -103,6 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             `;
                             gymList.appendChild(gymItem);
                         });
+<<<<<<< HEAD
 <<<<<<< HEAD
                     } else {
                         gymList.innerHTML = '<li>No gyms found in this area.</li>';
@@ -130,6 +150,24 @@ document.addEventListener("DOMContentLoaded", function () {
         gymList.innerHTML = '<li>Geolocation is not supported by your browser.</li>';
     }
 });
+=======
+                    })
+                    .catch(error => console.error("Error fetching gym data:", error));
+            },
+            function (error) {
+                console.error("Geolocation error: " + error.message);
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+        );
+    } else {
+        console.error("Geolocation is not supported by this browser.");
+    }
+});
+>>>>>>> parent of 6a59152 (now2)
 =======
                     })
                     .catch(error => console.error("Error fetching gym data:", error));
