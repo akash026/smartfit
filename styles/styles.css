@@ -116,11 +116,15 @@ body.light-mode {
 .section-content {
   max-width: 800px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
-  backdrop-filter: blur(10px); /* Blur effect */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
   padding: 30px;
   border-radius: 15px;
+<<<<<<< HEAD
   border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border */
+=======
+  border: 1px solid rgba(255, 255, 255, 0.1);
+>>>>>>> parent of 4a69124 (now4)
 }
 
 /* Gym Finder Section */
@@ -133,16 +137,28 @@ body.light-mode {
 
 #map {
   flex: 2;
+<<<<<<< HEAD
   height: 500px;
   width: 100%;
   border-radius: 10px;
+=======
+  height: 600px; /* Increased height for better visibility */
+  width: 100%;
+  border-radius: 10px;
+  min-width: 300px; /* Ensuring map doesn't shrink below this width */
+  min-height: 500px; /* Ensuring map doesn't shrink below this height */
+>>>>>>> parent of 4a69124 (now4)
 }
 
 #gym-list {
   flex: 1;
   padding: 20px;
   border-radius: 10px;
+<<<<<<< HEAD
   max-height: 500px;
+=======
+  max-height: 600px; /* Adjusted height to match map */
+>>>>>>> parent of 4a69124 (now4)
   overflow-y: auto;
   background: transparent;
   border: none;
