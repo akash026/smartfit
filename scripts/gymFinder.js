@@ -1,226 +1,92 @@
-// OpenStreetMap Integration with Gym List
-document.addEventListener("DOMContentLoaded", function () {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Initialize the map and set default view (0, 0) before actual user location is fetched
-    const map = L.map('map').setView([0, 0], 13);
+// gymFinder.js
 
-    // Load map tiles from OpenStreetMap
-=======
-    var map = L.map('map').setView([0, 0], 13);
->>>>>>> parent of 6a59152 (now2)
-=======
-    var map = L.map('map').setView([0, 0], 13);
->>>>>>> parent of 6a59152 (now2)
-=======
-    var map = L.map('map').setView([0, 0], 13);
->>>>>>> parent of 6a59152 (now2)
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+// Initialize OpenLayers map
+const map = new ol.Map({
+    target: 'map',
+    layers: [
+        new ol.layer.Tile({
+            source: new ol.source.OSM()  // OpenStreetMap tiles
+        })
+    ],
+    view: new ol.View({
+        center: ol.proj.fromLonLat([0, 0]),  // Default center before geolocation
+        zoom: 2  // Initial zoom level
+    })
+});
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Use setTimeout to ensure the map container is fully loaded
-    setTimeout(() => {
-        map.invalidateSize();
-    }, 500);
+// Function to fetch nearby gyms (replace with actual API calls)
+function fetchNearbyGyms(location) {
+    const gymResults = [
+        { name: 'Gym 1', latitude: location.lat + 0.01, longitude: location.lng + 0.01 },
+        { name: 'Gym 2', latitude: location.lat - 0.01, longitude: location.lng - 0.01 }
+    ];
 
     const gymList = document.getElementById('gym-results');
+    gymList.innerHTML = '';  // Clear previous results
 
-    if (navigator.geolocation) {
-        // Request user's location with high accuracy
-        navigator.geolocation.getCurrentPosition(
-            function (position) {
-                const userLocation = [position.coords.latitude, position.coords.longitude];
-                map.setView(userLocation, 17);
+    gymResults.forEach(gym => {
+        const gymItem = document.createElement('li');
+        gymItem.innerHTML = `<strong>${gym.name}</strong>`;
+        gymList.appendChild(gymItem);
 
-                // Recalculate map size after setting the user location view
-                map.whenReady(() => {
-                    map.invalidateSize();
-                });
+        // Add gym marker to the map
+        const gymMarker = new ol.Feature({
+            geometry: new ol.geom.Point(ol.proj.fromLonLat([gym.longitude, gym.latitude]))
+        });
 
-                // Add a marker to show the user's current location
-                const userMarker = L.marker(userLocation).addTo(map);
-                userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
+        const vectorSource = new ol.source.Vector({
+            features: [gymMarker]
+        });
 
-                // Fetch gyms nearby using the Foursquare API
-=======
-    const gymList = document.getElementById('gym-results');
+        const markerLayer = new ol.layer.Vector({
+            source: vectorSource
+        });
 
-    if (navigator.geolocation) {
-=======
-    const gymList = document.getElementById('gym-results');
+        map.addLayer(markerLayer);
+    });
+}
 
-    if (navigator.geolocation) {
->>>>>>> parent of 6a59152 (now2)
-=======
-    const gymList = document.getElementById('gym-results');
+// Use geolocation to find user's location
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            const userLocation = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
+            };
 
-    if (navigator.geolocation) {
->>>>>>> parent of 6a59152 (now2)
-        navigator.geolocation.getCurrentPosition(
-            function (position) {
-                var userLocation = [position.coords.latitude, position.coords.longitude];
-                map.setView(userLocation, 17);
+            // Set map view to user's location
+            map.getView().setCenter(ol.proj.fromLonLat([userLocation.lng, userLocation.lat]));
+            map.getView().setZoom(15);
 
-                var userMarker = L.marker(userLocation).addTo(map);
-                userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
+            // Add a marker for user's location
+            const userMarker = new ol.Feature({
+                geometry: new ol.geom.Point(ol.proj.fromLonLat([userLocation.lng, userLocation.lat]))
+            });
 
-                // Fetch gyms from Foursquare API
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> parent of 6a59152 (now2)
-=======
->>>>>>> parent of 6a59152 (now2)
-=======
->>>>>>> parent of 6a59152 (now2)
-                fetch(`https://api.foursquare.com/v3/places/search?query=gym&ll=${position.coords.latitude},${position.coords.longitude}&radius=2000&limit=10`, {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        // Replace with your actual Foursquare API Key
-                        "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl="
-                    }
-                })
-                .then(response => {
-                    console.log("Foursquare response status:", response.status);
-                    return response.json();
-                })
-                .then(data => {
-                    console.log("Foursquare data:", data);
-                    gymList.innerHTML = ''; // Clear previous results
+            const userMarkerSource = new ol.source.Vector({
+                features: [userMarker]
+            });
 
-                    // Display gym results if found
-                    if (data.results && data.results.length > 0) {
-                        data.results.forEach(function (place) {
-                            const gymLocation = [
-                                place.geocodes.main.latitude,
-                                place.geocodes.main.longitude
-                            ];
-                            const gymMarker = L.marker(gymLocation).addTo(map);
-                            gymMarker.bindPopup(`
-                                <strong>Gym: ${place.name}</strong><br>
-                                Address: ${place.location.formatted_address || "No Address"}
-                            `);
+            const userMarkerLayer = new ol.layer.Vector({
+                source: userMarkerSource
+            });
 
-                            // Add gym to the list of results
-=======
-=======
->>>>>>> parent of 6a59152 (now2)
-=======
->>>>>>> parent of 6a59152 (now2)
-                        "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=" // Replace with your Foursquare API Key
-                    }
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        gymList.innerHTML = ''; // Clear previous results
-                        data.results.forEach(function (place) {
-                            var gymLocation = [place.geocodes.main.latitude, place.geocodes.main.longitude];
-                            var gymMarker = L.marker(gymLocation).addTo(map);
-                            gymMarker.bindPopup(`Gym: ${place.name}<br>Address: ${place.location.formatted_address || "No Address"}`);
+            map.addLayer(userMarkerLayer);
 
-                            // Add gym to the list
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> parent of 6a59152 (now2)
-=======
->>>>>>> parent of 6a59152 (now2)
-=======
->>>>>>> parent of 6a59152 (now2)
-                            const gymItem = document.createElement('li');
-                            gymItem.innerHTML = `
-                                <strong>${place.name}</strong><br>
-                                <small>${place.location.formatted_address || "No Address"}</small>
-                            `;
-                            gymList.appendChild(gymItem);
-                        });
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    } else {
-                        gymList.innerHTML = '<li>No gyms found in this area.</li>';
-                    }
-                })
-                .catch(error => {
-                    console.error("Error fetching gym data:", error);
-                    gymList.innerHTML = '<li>Error fetching gym data. Please try again later.</li>';
-                });
-            },
-            function (error) {
-                // Handle geolocation errors
-                console.error("Geolocation error: " + error.message);
-                gymList.innerHTML = '<li>Could not get your location. Please allow location access.</li>';
-            },
-            {
-                enableHighAccuracy: true,  // Request high accuracy location
-                timeout: 10000,            // Timeout after 10 seconds
-                maximumAge: 0              // Do not use cached location
-            }
-        );
-    } else {
-        // If geolocation is not supported by the browser
-        console.error("Geolocation is not supported by this browser.");
-        gymList.innerHTML = '<li>Geolocation is not supported by your browser.</li>';
-    }
-});
-=======
-                    })
-                    .catch(error => console.error("Error fetching gym data:", error));
-            },
-            function (error) {
-                console.error("Geolocation error: " + error.message);
-            },
-            {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 0
-            }
-        );
-    } else {
-        console.error("Geolocation is not supported by this browser.");
-    }
-});
->>>>>>> parent of 6a59152 (now2)
-=======
-                    })
-                    .catch(error => console.error("Error fetching gym data:", error));
-            },
-            function (error) {
-                console.error("Geolocation error: " + error.message);
-            },
-            {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 0
-            }
-        );
-    } else {
-        console.error("Geolocation is not supported by this browser.");
-    }
-});
->>>>>>> parent of 6a59152 (now2)
-=======
-                    })
-                    .catch(error => console.error("Error fetching gym data:", error));
-            },
-            function (error) {
-                console.error("Geolocation error: " + error.message);
-            },
-            {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 0
-            }
-        );
-    } else {
-        console.error("Geolocation is not supported by this browser.");
-    }
-});
->>>>>>> parent of 6a59152 (now2)
+            // Fetch nearby gyms
+            fetchNearbyGyms(userLocation);
+        },
+        function (error) {
+            console.error("Geolocation error: " + error.message);
+            alert('Error fetching location. Please enable location services.');
+        },
+        {
+            enableHighAccuracy: true,  // Request high accuracy for location
+            timeout: 10000,            // 10 second timeout
+            maximumAge: 0              // No cached location data
+        }
+    );
+} else {
+    alert('Geolocation is not supported by your browser.');
+}

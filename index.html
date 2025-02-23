@@ -1,208 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartFit Workout Planner</title>
-    <link rel="stylesheet" href="styles/styles.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartFit Workout Planner</title>
+  
+  <!-- OpenLayers CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@6.6.1/ol.css" />
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="styles/styles.css" />
 </head>
 <body>
-    <!-- Transparent Floating Navigation -->
-    <nav class="navbar">
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#workout">Workout Plans</a></li>
-            <li><a href="#gym-finder">Find a Gym</a></li>
-            <li><a href="#virtual-coach">Virtual Coach</a></li>
-            <li><a href="#eco-friendly">Eco Workouts</a></li>
-        </ul>
-    </nav>
+  <!-- Transparent Floating Navigation -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="#workout">Workout Plans</a></li>
+      <li><a href="#gym-finder">Find a Gym</a></li>
+      <li><a href="#virtual-coach">Virtual Coach</a></li>
+      <li><a href="#eco-friendly">Eco Workouts</a></li>
+    </ul>
+  </nav>
 
-    <!-- Header section with background image -->
-    <header class="header-section" data-background="url('assets/images/bg8.jpg')">
-        <div class="header-content">
-            <h1>SmartFit Personalized Workout Planner</h1>
-            <p>Get AI-driven workout recommendations based on your mood and environment.</p>
-            <button onclick="getWorkout()">Get Your AI Workout</button>
+  <!-- Header section with background image -->
+  <header class="header-section" data-background="url('assets/images/bg8.jpg')">
+    <div class="header-content">
+      <h1>SmartFit Personalized Workout Planner</h1>
+      <p>Get AI-driven workout recommendations based on your mood and environment.</p>
+      <button onclick="getWorkout()">Get Your AI Workout</button>
+    </div>
+  </header>
+
+  <!-- AI Workout Recommendation Section -->
+  <section id="workout" class="scroll-section" data-background="url('assets/images/bg5.jpg')">
+    <div class="section-content">
+      <h2>AI-Powered Personalized Workouts</h2>
+      <label for="mood">How do you feel today?</label>
+      <select id="mood">
+        <option value="relaxed">Relaxed</option>
+        <option value="stressed">Stressed</option>
+        <option value="energetic">Energetic</option>
+        <option value="tired">Tired</option>
+      </select>
+      <button onclick="getWorkout()">Get Workout Plan</button>
+      <p id="workout-result"></p>
+    </div>
+  </section>
+
+  <!-- Virtual Coaching Section -->
+  <section id="virtual-coach" class="scroll-section" data-background="url('assets/images/bg3.jpg')">
+    <div class="section-content">
+      <h2>Virtual Coaching</h2>
+      <!-- Example embedded YouTube video -->
+      <iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/dummy-video" 
+        frameborder="0" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Gym Finder Section -->
+  <section id="gym-finder" class="scroll-section" data-background="url('assets/images/bg4.jpg')">
+    <div class="section-content">
+      <h2>Find a Gym Near You</h2>
+      <div class="gym-finder-container">
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- Gym List Container -->
+        <div id="gym-list">
+          <h3>Nearby Gyms</h3>
+          <ul id="gym-results">
+            <!-- Gym results will be dynamically added here -->
+          </ul>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <!-- AI Workout Recommendation Section -->
-    <section id="workout" class="scroll-section" data-background="url('assets/images/bg5.jpg')">
-        <div class="section-content">
-            <h2>AI-Powered Personalized Workouts</h2>
-            <label for="mood">How do you feel today?</label>
-            <select id="mood">
-                <option value="relaxed">Relaxed</option>
-                <option value="stressed">Stressed</option>
-                <option value="energetic">Energetic</option>
-                <option value="tired">Tired</option>
-            </select>
-            <button onclick="getWorkout()">Get Workout Plan</button>
-            <p id="workout-result"></p>
-        </div>
-    </section>
+  <!-- Eco-Friendly Workouts Section -->
+  <section id="eco-friendly" class="scroll-section" data-background="url('assets/images/bg6.jpg')">
+    <div class="section-content">
+      <h2>Eco-Friendly Outdoor Workouts</h2>
+      <p>Try these sustainable workouts with minimal equipment.</p>
+      <button onclick="getEcoWorkout()">Get Outdoor Workout</button>
+      <p id="eco-workout-result"></p>
+    </div>
+  </section>
 
-    <!-- Virtual Coaching Section -->
-    <section id="virtual-coach" class="scroll-section" data-background="url('assets/images/bg3.jpg')">
-        <div class="section-content">
-            <h2>Virtual Coaching</h2>
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/dummy-video" frameborder="0" allowfullscreen></iframe>
-        </div>
-    </section>
+  <!-- Back to Top Button -->
+  <button id="back-to-top" title="Go to top">↑</button>
 
-    <!-- Gym Finder Section -->
-    <section id="gym-finder" class="scroll-section" data-background="url('assets/images/bg4.jpg')">
-        <div class="section-content">
-            <h2>Find a Gym Near You</h2>
-            <div class="gym-finder-container">
-                <!-- Map Container -->
-                <div id="map"></div>
+  <!-- Dark Mode Toggle -->
+  <button id="theme-toggle">Toggle Theme</button>
 
-                <!-- Gym List Container -->
-                <div id="gym-list">
-                    <h3>Nearby Gyms</h3>
-                    <ul id="gym-results">
-                        <!-- Gym results will be dynamically added here -->
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- Loading Animation -->
+  <div class="loader"></div>
 
-    <!-- Eco-Friendly Workouts Section -->
-    <section id="eco-friendly" class="scroll-section" data-background="url('assets/images/bg6.jpg')">
-        <div class="section-content">
-            <h2>Eco-Friendly Outdoor Workouts</h2>
-            <p>Try these sustainable workouts with minimal equipment.</p>
-            <button onclick="getEcoWorkout()">Get Outdoor Workout</button>
-            <p id="eco-workout-result"></p>
-        </div>
-    </section>
+  <!-- OpenLayers JS -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@6.6.1/dist/ol.js"></script>
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top" title="Go to top">↑</button>
-
-    <!-- Dark Mode Toggle -->
-    <button id="theme-toggle">Toggle Theme</button>
-
-    <!-- Loading Animation -->
-    <div class="loader"></div>
-
-    <script src="scripts/main.js"></script>
-    <script>
-        // Intersection Observer for Dynamic Background Change
-        const sections = document.querySelectorAll('.scroll-section, .header-section');
-        const body = document.body;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const backgroundImage = entry.target.getAttribute('data-background');
-                        body.style.backgroundImage = backgroundImage;
-                        body.style.transition = 'background-image 1s ease-in-out';
-                        entry.target.classList.add('visible'); // Add visible class for section transitions
-                    }
-                });
-            },
-            {
-                threshold: 0.1, // Trigger when 10% of the section is visible
-            }
-        );
-
-        sections.forEach((section) => {
-            observer.observe(section);
-        });
-
-        // Back to Top Button
-        const backToTopButton = document.getElementById('back-to-top');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTopButton.classList.add('visible');
-            } else {
-                backToTopButton.classList.remove('visible');
-            }
-        });
-
-        backToTopButton.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Dark Mode Toggle
-        const themeToggle = document.getElementById('theme-toggle');
-
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('light-mode');
-        });
-
-        // Hide Loader
-        window.addEventListener('load', () => {
-            const loader = document.querySelector('.loader');
-            loader.style.display = 'none';
-        });
-
-        // OpenStreetMap Integration with Gym List
-        document.addEventListener("DOMContentLoaded", function () {
-            var map = L.map('map').setView([0, 0], 13);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
-
-            const gymList = document.getElementById('gym-results');
-
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    function (position) {
-                        var userLocation = [position.coords.latitude, position.coords.longitude];
-                        map.setView(userLocation, 17);
-
-                        var userMarker = L.marker(userLocation).addTo(map);
-                        userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
-
-                        // Fetch gyms from Foursquare API
-                        fetch(`https://api.foursquare.com/v3/places/search?query=gym&ll=${position.coords.latitude},${position.coords.longitude}&radius=2000&limit=10`, {
-                            method: "GET",
-                            headers: {
-                                "Accept": "application/json",
-                                "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=" // Replace with your Foursquare API Key
-                            }
-                        })
-                            .then(response => response.json())
-                            .then(data => {
-                                gymList.innerHTML = ''; // Clear previous results
-                                data.results.forEach(function (place) {
-                                    var gymLocation = [place.geocodes.main.latitude, place.geocodes.main.longitude];
-                                    var gymMarker = L.marker(gymLocation).addTo(map);
-                                    gymMarker.bindPopup(`Gym: ${place.name}<br>Address: ${place.location.formatted_address || "No Address"}`);
-
-                                    // Add gym to the list
-                                    const gymItem = document.createElement('li');
-                                    gymItem.innerHTML = `
-                                        <strong>${place.name}</strong><br>
-                                        <small>${place.location.formatted_address || "No Address"}</small>
-                                    `;
-                                    gymList.appendChild(gymItem);
-                                });
-                            })
-                            .catch(error => console.error("Error fetching gym data:", error));
-                    },
-                    function (error) {
-                        console.error("Geolocation error: " + error.message);
-                    },
-                    {
-                        enableHighAccuracy: true,
-                        timeout: 10000,
-                        maximumAge: 0
-                    }
-                );
-            } else {
-                console.error("Geolocation is not supported by this browser.");
-            }
-        });
-    </script>
+  <!-- Your Feature Scripts -->
+  <script src="scripts/aiWorkouts.js"></script>
+  <script src="scripts/ecoWorkouts.js"></script>
+  <script src="scripts/virtualCoach.js"></script>
+  <script src="scripts/gymFinder.js"></script>
+  <script src="scripts/main.js"></script>
 </body>
 </html>
