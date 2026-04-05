@@ -5,32 +5,143 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartFit Workout Planner</title>
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 <body>
+    <!-- Transparent Floating Navigation -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#workout">Workout Plans</a></li>
+            <li><a href="#gym-finder">Find a Gym</a></li>
+            <li><a href="#virtual-coach">Virtual Coach</a></li>
+            <li><a href="#eco-friendly">Eco Workouts</a></li>
+        </ul>
+    </nav>
+
     <!-- Header section with background image -->
-    <header class="header-section">
-        <h1>SmartFit Personalized Workout Planner</h1>
+    <header class="header-section" data-background="url('assets/images/bg8.jpg')">
+        <div class="header-content">
+            <h1>SmartFit Personalized Workout Planner</h1>
+            <p>Get AI-driven workout recommendations based on your mood and environment.</p>
+            <button onclick="getWorkout()">Get Your AI Workout</button>
+        </div>
     </header>
 
-    <!-- Scrollable Sections -->
-    <div class="scroll-section section-1">
-        <div class="content">
-            <h2>Shape Your Body, Stay Fit!</h2>
-            <p>Personalized workout plans tailored just for you. Get started today!</p>
-            <button class="button">Get Started</button>
+    <!-- AI Workout Recommendation Section -->
+    <section id="workout" class="scroll-section" data-background="url('assets/images/bg5.jpg')">
+        <div class="section-content">
+            <h2>AI-Powered Personalized Workouts</h2>
+            <label for="mood">How do you feel today?</label>
+            <select id="mood">
+                <option value="relaxed">Relaxed</option>
+                <option value="stressed">Stressed</option>
+                <option value="energetic">Energetic</option>
+                <option value="tired">Tired</option>
+            </select>
+            <button onclick="getWorkout()">Get Workout Plan</button>
+            <p id="workout-result"></p>
         </div>
-    </div>
+    </section>
 
-    <div class="scroll-section section-2">
-        <h2>Why SmartFit?</h2>
-        <p>SmartFit offers stress-based, low-equipment workouts and much more!</p>
-    </div>
+    <!-- Virtual Coaching Section -->
+    <section id="virtual-coach" class="scroll-section" data-background="url('assets/images/bg3.jpg')">
+        <div class="section-content">
+            <h2>Virtual Coaching</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/dummy-video" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </section>
 
-    <div class="scroll-section section-3">
-        <h2>Join Our Community</h2>
-        <p>Connect with fitness enthusiasts and achieve your goals together.</p>
-    </div>
+    <!-- Gym Finder Section -->
+    <section id="gym-finder" class="scroll-section" data-background="url('assets/images/bg4.jpg')">
+        <div class="section-content">
+            <h2>Find a Gym Near You</h2>
+            <div id="map"></div>
+        </div>
+    </section>
 
-    <script src="scripts/scripts.js"></script>
+    <!-- Eco-Friendly Workouts Section -->
+    <section id="eco-friendly" class="scroll-section" data-background="url('assets/images/bg6.jpg')">
+        <div class="section-content">
+            <h2>Eco-Friendly Outdoor Workouts</h2>
+            <p>Try these sustainable workouts with minimal equipment.</p>
+            <button onclick="getEcoWorkout()">Get Outdoor Workout</button>
+            <p id="eco-workout-result"></p>
+        </div>
+    </section>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Intersection Observer for Dynamic Background Change
+        const sections = document.querySelectorAll('.scroll-section, .header-section');
+        const body = document.body;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const backgroundImage = entry.target.getAttribute('data-background');
+                        body.style.backgroundImage = backgroundImage;
+                        body.style.transition = 'background-image 1s ease-in-out';
+                    }
+                });
+            },
+            {
+                threshold: 0.5, // Trigger when 50% of the section is visible
+            }
+        );
+
+        sections.forEach((section) => {
+            observer.observe(section);
+        });
+
+        // OpenStreetMap Integration
+        document.addEventListener("DOMContentLoaded", function () {
+            var map = L.map('map').setView([0, 0], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        var userLocation = [position.coords.latitude, position.coords.longitude];
+                        map.setView(userLocation, 17);
+
+                        var userMarker = L.marker(userLocation).addTo(map);
+                        userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
+
+                        fetch(`https://api.foursquare.com/v3/places/search?query=gym&ll=${position.coords.latitude},${position.coords.longitude}&radius=2000&limit=10`, {
+                            method: "GET",
+                            headers: {
+                                "Accept": "application/json",
+                                "Authorization": "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl="
+                            }
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                data.results.forEach(function (place) {
+                                    var gymLocation = [place.geocodes.main.latitude, place.geocodes.main.longitude];
+                                    var gymMarker = L.marker(gymLocation).addTo(map);
+                                    gymMarker.bindPopup(`Gym: ${place.name}<br>Address: ${place.location.formatted_address || "No Address"}`);
+                                });
+                            })
+                            .catch(error => console.error("Error fetching gym data:", error));
+                    },
+                    function (error) {
+                        console.error("Geolocation error: " + error.message);
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+            } else {
+                console.error("Geolocation is not supported by this browser.");
+            }
+        });
+    </script>
 </body>
 </html>
