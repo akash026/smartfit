@@ -1,49 +1,71 @@
-const FOURSQUARE_API_KEY = "fsq3Tk7EiQkeiEbMtaUU96itQqynDVswYdNd/fJnBBjFvyl=";
+// gymFinder.js
 
-document.addEventListener("DOMContentLoaded", function() {
-    var map = L.map('map').setView([0, 0], 13);
+document.addEventListener("DOMContentLoaded", function () {
+    // Initialize the map and set default view (0, 0) before actual user location is fetched
+    const map = L.map('map').setView([0, 0], 13);
+
+    // Load map tiles from OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
+    // Use setTimeout to ensure the map container is fully loaded
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 500);
+
+    const gymList = document.getElementById('gym-results');
+
+    // Function to fetch nearby gyms (replace with actual API calls)
+    function fetchNearbyGyms(location) {
+        const gymResults = [
+            { name: 'Gym 1', latitude: location.lat + 0.01, longitude: location.lng + 0.01 },
+            { name: 'Gym 2', latitude: location.lat - 0.01, longitude: location.lng - 0.01 }
+        ];
+
+        gymList.innerHTML = '';  // Clear previous results
+
+        gymResults.forEach(gym => {
+            const gymItem = document.createElement('li');
+            gymItem.innerHTML = `<strong>${gym.name}</strong>`;
+            gymList.appendChild(gymItem);
+
+            // Add gym marker to the map
+            const gymMarker = L.marker([gym.latitude, gym.longitude]).addTo(map);
+            gymMarker.bindPopup(`<strong>${gym.name}</strong>`);
+        });
+    }
+
+    // Use geolocation to find user's location
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
-            function(position) {
-                var userLocation = [position.coords.latitude, position.coords.longitude];
-                map.setView(userLocation, 17);
+            function (position) {
+                const userLocation = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                };
 
-                var userMarker = L.marker(userLocation).addTo(map);
-                userMarker.bindPopup("You are here!<br>Searching for nearby gyms...").openPopup();
+                // Set map view to user's location
+                map.setView([userLocation.lat, userLocation.lng], 15);
 
-                fetch(`https://api.foursquare.com/v3/places/search?query=gym&ll=${position.coords.latitude},${position.coords.longitude}&radius=5000&limit=10`, {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json",
-                        "Authorization": FOURSQUARE_API_KEY 
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    data.results.forEach(function(place) {
-                        if (place.geocodes && place.geocodes.main) {
-                            var gymLocation = [place.geocodes.main.latitude, place.geocodes.main.longitude];
-                            var gymMarker = L.marker(gymLocation).addTo(map);
-                            gymMarker.bindPopup(`Gym: ${place.name}<br>Address: ${place.location.formatted_address || "No Address"}`);
-                        }
-                    });
-                })
-                .catch(error => console.error("Error fetching gym data:", error));
+                // Add a marker for user's location
+                const userMarker = L.marker([userLocation.lat, userLocation.lng]).addTo(map);
+                userMarker.bindPopup("You are here").openPopup();
+
+                // Fetch nearby gyms
+                fetchNearbyGyms(userLocation);
             },
-            function(error) {
+            function (error) {
                 console.error("Geolocation error: " + error.message);
+                alert('Error fetching location. Please enable location services.');
             },
             {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 0
+                enableHighAccuracy: true,  // Request high accuracy for location
+                timeout: 10000,            // 10 second timeout
+                maximumAge: 0              // No cached location data
             }
         );
     } else {
-        console.error("Geolocation is not supported by this browser.");
+        alert('Geolocation is not supported by your browser.');
     }
 });
